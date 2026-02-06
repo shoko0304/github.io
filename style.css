@@ -1,0 +1,555 @@
+/* ==============================
+   Theme Vars（色や角丸をここで一括調整）
+============================== */
+:root {
+  --primary-strong: #5fc8eb; /* 濃い水色 */
+  --primary:        #7dcbdf; /* 明るい水色 */
+  --accent:         #eeeeee; /* 薄いグレー */
+}
+
+
+/* ベース */
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: "Noto Sans JP", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.7;
+  padding-top: 80px;
+}
+
+/* 共通 */
+.container{
+  width:min(1100px, 90%);
+  margin:auto;
+}
+.top-image {
+  width: 100%;
+  height: auto;          /* 縦横比を必ず維持 */
+  max-height: 100vh;     /* 画面より高くなりすぎない */
+  object-fit: contain;  /*  絶対に切れない表示 */
+  display: block;
+  opacity: 0.95;
+}
+
+.section{
+  padding:72px 0;
+}
+.section--alt{
+  background: var(--soft);
+}
+.section__title{
+  text-align:center;
+  margin:0 0 32px;
+}
+.section__title span{
+  display:block;
+  color:var(--primary);
+  font:600 14px/1 "Noto Sans JP", sans-serif;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.section__title strong{
+  display:block;
+  font:700 28px/1.2 "Playfair Display", serif;
+  margin-top:8px;
+}
+
+/* ボタン */
+.btn{
+  display:inline-block;
+  padding:12px 20px;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:700;
+  border:2px solid transparent;
+  transition: transform .12s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+  box-shadow: var(--shadow);
+}
+.btn:active{ transform: translateY(1px) scale(.99); }
+.btn--light{
+  background:#fff; color:#000; border:2px;
+}
+.btn--light:hover{ background:#f8f8f8; }
+
+/* Header */
+
+/* ヘッダー全体 */
+.site-header {
+  background-color: #fff;       /* 白背景 */
+  border-bottom: 1px solid #eee; /* 下に薄いラインで上品に */
+  width: 100%;
+  position: fixed;              /* スクロールしても上に固定 */
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+
+/* ヘッダーの中身を横並び中央寄せ */
+.header__inner {
+  display: flex;
+  justify-content: space-between; /* 左右にロゴとナビを配置 */
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 30px;
+}
+
+/* ==============================
+   タイトル画像のサイズ・中央揃え調整
+============================== */
+
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1; /* 左右に要素があっても中央に来るように */
+}
+
+.title\.image {
+  max-height: 100px;   /* ← 高さを低くする（ここを調整） */
+  width: auto;
+  max-width: 100%;   /* 画面幅に合わせる */
+  object-fit: contain;
+}
+
+/* ナビゲーション */
+.gnav__list {
+  display: flex;
+  list-style: none;
+  gap: 20px; /* ボタン間の余白 */
+}
+
+/* ナビ内リンクボタン */
+.gnav__list a {
+  display: inline-block;
+  text-decoration: none;
+  background-color: #fff;   /* 白背景 */
+  color: #000;              /* 黒文字 */
+  border: 1px solid #000;   /* 黒枠で引き締め */
+  padding: 8px 18px;
+  border-radius: 25px;      /* 丸みで柔らかく */
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+/* ホバー時の効果 */
+.gnav__list a:hover {
+  background-color: #000;
+  color: #fff;
+}
+
+
+/* Hero */
+.hero{
+  position:relative;
+  overflow:clip;
+  padding:72px 0 40px;
+}
+.hero__inner{
+  align-items:center;
+}
+.hero__lead{ color:var(--muted); text-align: center;}
+.hero__lead2{ color:var(--muted); text-align: right; margin-top: 30px; margin-right: 20px;}
+.hero__cta{ display:flex; gap:12px; flex-wrap:wrap; }
+/* ヒーロー下の飾りライン */
+.hero__decor{
+  height:10px;
+  background: linear-gradient(90deg, var(--primary-strong), var(--primary), var(--accent));
+  border-radius:999px;
+  width:min(1100px, 90%);
+  margin: 24px auto 0;
+  opacity:0; transform: translateY(6px);
+  animation: slideUp .7s ease .5s both;
+}
+/* フレーム */
+.frame-area {
+  max-width: 600px;
+  margin: auto;
+  text-align: center;
+}
+
+.frame.head {
+  margin-top: 60px;
+  border: 2px solid #9fd3ea;
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+
+.frame {
+  border: 1.5px solid #b7dceb; /* 淡い水色 */
+  padding: 16px 20px;
+  margin: 20px 0;
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.highlight {
+  font-weight: 700;
+  font-size: 1.2em/* 親文字基準で拡大 */
+}
+
+.line-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #020202;
+  font-size: 14px;
+}
+.line-text2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #020202;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.day {
+  display: inline-flex;          /* 中身に合わせる */
+  align-items: center;
+  justify-content: center;
+
+  padding: 6px 20px;             /* 楕円の横幅 */
+  border: 2px solid #9fd3ea;     /* 水色の枠線 */
+  border-radius: 999px;          /* 楕円にする */
+  background: #f5fbff;           /* うっすら水色（不要なら消す） */
+}
+
+.day p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3b6f8f;                /* 落ち着いた水色文字 */
+}
+
+
+.line-text::before,
+.line-text::after {
+  content: "";
+  width: 2cm;
+  height: 1px;
+  background-color: #020202
+}
+
+.line-text2::before,
+.line-text2::after {
+  content: "";
+  width: 2cm;
+  height: 1px;
+  background-color: #020202
+}
+
+.break {
+  margin: 24px 0;
+  color: #2499c4;
+  font-size: 14px;
+}
+
+.break span {
+  display: block;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.break p {
+  margin: 6px 0;
+  font-weight: 500;
+}
+
+/* 全体の余白 */
+.notice {
+  background: #ffffff;
+  padding: 40px 20px;
+}
+
+/* フレーム */
+.notice__frame {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 28px;
+  border: 2px solid #8fd3f4;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(143, 211, 244, 0.25);
+}
+
+/* タイトル */
+.notice__title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #000;
+  text-align: center;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.notice__title::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 4px;
+  background: #8fd3f4;
+  border-radius: 999px;
+  margin: 10px auto 0;
+}
+
+/* サブタイトル */
+.notice__lead {
+  text-align: center;
+  font-size: 14px;
+  color: #000;
+  margin-bottom: 24px;
+}
+
+/* リスト */
+.notice__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.notice__list li {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #000;
+  padding-left: 1.4em;
+  position: relative;
+}
+
+.notice__list li + li {
+  margin-top: 16px;
+}
+
+/* 水色のポイント */
+.notice__list li::before {
+  content: "●";
+  color: #8fd3f4;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* リンク */
+.notice__list a {
+  color: #4aaed9;
+  text-decoration: underline;
+}
+
+.notice__list a:hover {
+  opacity: 0.7;
+}
+
+/* CTA */
+.cta{
+  background: linear-gradient(90deg, var(--primary-strong), var(--primary));
+  color:#fff; padding:40px 0;
+}
+.cta__inner{
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+}
+.cta__title{ margin:0 0 8px; font:700 28px/1.2 "Playfair Display", serif; }
+.cta__lead{ margin:0; color:#fff; opacity:.9; }
+.arrow-text {
+  color: #f7f9fa;
+  font-weight: 300;
+  letter-spacing: 2px;
+  margin-left: 12px;
+}
+/* Access */
+.map {
+  max-width: 900px;
+  margin: 40px auto;
+}
+
+.map iframe {
+  width: 100%;
+  height: 450px;
+  border: 0;
+  border-radius: 16px;
+}
+/* Footer */
+.site-footer{
+  border-top:1px solid #eee; padding:20px 0; background:#fff;
+}
+.footer__inner{ display:flex; align-items:center; justify-content:space-between; }
+.copy{ color:#999; }
+
+/* Animation */
+@keyframes fadeUp{
+  from{ opacity:0; transform: translateY(10px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+@keyframes slideUp{
+  from{ opacity:0; transform: translateY(6px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+@keyframes floatIn{
+  from{ opacity:0; transform: translateY(12px) scale(.98); }
+  to{ opacity:1; transform: translateY(0) scale(1); }
+}
+
+/* ==============================
+   Responsive
+============================== */
+@media (max-width: 1024px){
+  .hero__inner{ grid-template-columns: 1fr; }
+  .hero__visual{ order:-1; min-height:300px; margin-bottom:6px; }
+  .gallery{ grid-template-columns: repeat(4, 1fr); }
+  .cards{ grid-template-columns: 1fr 1fr; }
+  .price{ grid-template-columns: 1fr; }
+  .access{ grid-template-columns: 1fr; }
+}
+@media (max-width: 1024px){
+
+  #reserve .cta__inner{
+    flex-direction: column;
+    text-align: center;
+  }
+
+  #reserve .cta__text{
+    max-width: 640px;
+  }
+
+  #reserve .cta__title{
+    font-size: 24px;
+  }
+
+  #reserve .btn{
+    margin-top: 10px;
+  }
+}
+@media (max-width: 600px){
+  .hero{ padding:56px 0 28px; }
+  .hero__title{ font-size:34px; }
+  .gnav__list{ gap:10px; }
+  .gallery{ grid-template-columns: repeat(2, 1fr); }
+  .cards{ grid-template-columns: 1fr; }
+}
+@media (max-width: 600px){
+
+  #reserve{
+    padding: 32px 16px;
+  }
+
+  #reserve .cta__title{
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  #reserve .cta__lead{
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  #reserve .btn{
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+  }
+
+}
+/* ==============================
+   ハンバーガーメニュー（PC・スマホ共通）
+============================== */
+
+/* ハンバーガーアイコンは常に表示 */
+.menu-icon {
+  display: block;  /* ← none → block に変更 */
+  width: 28px;
+  height: 22px;
+  position: relative;
+  border: none;
+  background: none;
+  cursor: pointer;
+  z-index: 200; /* メニューより前面 */
+}
+
+.menu-icon span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #000;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.menu-icon span:nth-child(1) { top: 0; }
+.menu-icon span:nth-child(2) { top: 9px; }
+.menu-icon span:nth-child(3) { top: 18px; }
+
+/* ×印アニメーション */
+.menu-icon.active span:nth-child(1) {
+  transform: rotate(45deg);
+  top: 9px;
+}
+.menu-icon.active span:nth-child(2) {
+  opacity: 0;
+}
+.menu-icon.active span:nth-child(3) {
+  transform: rotate(-45deg);
+  top: 9px;
+}
+
+/* ==============================
+   ナビゲーション（PC・スマホ共通）
+============================== */
+
+.gnav {
+  position: fixed;
+  top: 60px; /* ヘッダーの下 */
+  right: 0;
+  width: 50%;
+  height: calc(100vh - 60px);
+  background: #fff;
+  box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  z-index: 150;
+}
+
+/* 開いた時 */
+.gnav.open {
+  transform: translateX(0);
+}
+
+.gnav__list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin: 40px 0;
+  list-style: none;
+  padding: 0;
+}
+
+.gnav__list a {
+  border: none;
+  font-size: 16px;
+  color: #000;
+  background: none;
+  text-decoration: none;
+}
+/* ==============================
+   PC画面だけハンバーガーを大きく
+============================== */
+@media (min-width: 1024px) {
+  .menu-icon {
+    width: 38px;
+    height: 30px;
+  }
+
+  .menu-icon span {
+    height: 4px;
+  }
+
+  .menu-icon span:nth-child(1) { top: 0; }
+  .menu-icon span:nth-child(2) { top: 13px; }
+  .menu-icon span:nth-child(3) { top: 26px; }
+}
